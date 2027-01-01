@@ -1,7 +1,7 @@
 # The Invoice That Almost Got Paid
 
 **Project:** SmartDocs - AI-Powered Invoice Processing Application  
-**Developer:** Chandana
+**Developer:** Chandana Kadiyam
 
 ## 1. The Problem, in My Words
 
