@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartDocs - Invoice Review</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <span>SmartDocs</span>
+        </div>
+
+        <span class="header-label">AI Invoice Review</span>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h1>Invoice Review</h1>
+                <p>Review extracted invoice information and validation results.</p>
+            </div>
+
+            <span class="file-name">
+                {{ filename }}
+            </span>
+        </section>
+
+        <!-- Review Status -->
+
+        <section class="status-card">
+
+            <div class="section-heading">
+                <h2>Review Status</h2>
+            </div>
+
+            {% if validation_issues %}
+
+                <div class="status-warning">
+                    <span class="status-icon">!</span>
+
+                    <div>
+                        <h3>{{ review_status }}</h3>
+                        <p>Please review the following validation issues.</p>
+                    </div>
+                </div>
+
+                <div class="issues-list">
+
+                    <h3>Validation Issues</h3>
+
+                    <ul>
+                        {% for issue in validation_issues %}
+                            <li>{{ issue }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+            {% else %}
+
+                <div class="status-success">
+                    <span class="status-icon">✓</span>
+
+                    <div>
+                        <h3>{{ review_status }}</h3>
+                        <p>No validation issues detected.</p>
+                    </div>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Seller and Buyer -->
+
+        <div class="details-grid">
+
+            <section class="info-card">
+
+                <h2>Seller Details</h2>
+
+                <div class="detail-row">
+                    <span>Name</span>
+                    <strong>{{ invoice.seller_details.name or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Address</span>
+                    <strong>{{ invoice.seller_details.address or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Email</span>
+                    <strong>{{ invoice.seller_details.email or "Not Available" }}</strong>
+                </div>
+
+            </section>
+
+            <section class="info-card">
+
+                <h2>Buyer Details</h2>
+
+                <div class="detail-row">
+                    <span>Name</span>
+                    <strong>{{ invoice.buyer_details.name or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Address</span>
+                    <strong>{{ invoice.buyer_details.address or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>GSTIN</span>
+                    <strong>{{ invoice.buyer_details.gstin or "Not Available" }}</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Invoice Information -->
+
+        <section class="info-card">
+
+            <h2>Invoice Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-row">
+                    <span>Invoice Number</span>
+                    <strong>{{ invoice.invoice_number or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Invoice Date</span>
+                    <strong>{{ invoice.invoice_date or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Due Date</span>
+                    <strong>{{ invoice.due_date or "Not Available" }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>GSTIN</span>
+                    <strong>{{ invoice.gstin or "Not Available" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Line Items -->
+
+        <section class="info-card">
+
+            <h2>Line Items</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in invoice.line_items %}
+
+                        <tr>
+                            <td>{{ item.description or "Not Available" }}</td>
+
+                            <td>
+                                {{ item.quantity if item.quantity is not none else "Not Available" }}
+                            </td>
+
+                            <td>
+                                {{ item.rate if item.rate is not none else "Not Available" }}
+                            </td>
+
+                            <td>
+                                {{ item.amount if item.amount is not none else "Not Available" }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Invoice Summary -->
+
+        <section class="summary-card">
+
+            <h2>Invoice Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ invoice.subtotal if invoice.subtotal is not none else "Not Available" }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>CGST</span>
+                <strong>₹{{ invoice.cgst if invoice.cgst is not none else "Not Available" }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>SGST</span>
+                <strong>₹{{ invoice.sgst if invoice.sgst is not none else "Not Available" }}</strong>
+            </div>
+
+            <div class="grand-total">
+                <span>Grand Total</span>
+                <strong>₹{{ invoice.grand_total if invoice.grand_total is not none else "Not Available" }}</strong>
+            </div>
+
+        </section>
+
+        <!-- Process Another Invoice -->
+
+        <section class="next-invoice-card">
+
+            <div>
+                <h2>Ready to process another invoice?</h2>
+                <p>Upload another invoice to extract and review its details.</p>
+            </div>
+
+            <a href="/" class="primary-button">
+                + Process Another Invoice
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        SmartDocs - AI Powered Invoice Review
+    </footer>
+
+</body>
+</html>

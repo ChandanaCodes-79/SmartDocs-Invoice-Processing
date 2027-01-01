@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartDocs - Invoice Processing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <span>SmartDocs</span>
+        </div>
+
+        <span class="header-label">AI Invoice Processing</span>
+
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div>
+                <h1>Invoice Processing</h1>
+
+                <p>
+                    Upload your invoice and let AI extract,
+                    organize and validate the information.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Upload Card -->
+
+        <section class="info-card upload-card">
+
+            <div class="upload-heading">
+
+                <div class="upload-icon">↑</div>
+
+                <h2>Upload Your Invoice</h2>
+
+                <p>
+                    Select an invoice document to start processing.
+                </p>
+
+            </div>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <div class="document-icon">📄</div>
+
+                    <h3>Choose an invoice file</h3>
+
+                    <p>Supported formats: PDF, PNG, JPG, JPEG</p>
+
+                    <input
+                        type="file"
+                        id="invoice"
+                        name="invoice"
+                        accept=".pdf,.png,.jpg,.jpeg"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="primary-button upload-button">
+
+                    Upload & Process Invoice
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Information -->
+
+        <section class="details-grid">
+
+            <div class="info-card feature-card">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Extraction</h3>
+
+                <p>
+                    Automatically extract invoice information
+                    using AI technology.
+                </p>
+
+            </div>
+
+            <div class="info-card feature-card">
+
+                <div class="feature-icon">✓</div>
+
+                <h3>Invoice Validation</h3>
+
+                <p>
+                    Identify missing information and
+                    calculation mismatches.
+                </p>
+
+            </div>
+
+            <div class="info-card feature-card">
+
+                <div class="feature-icon">👤</div>
+
+                <h3>Human Review</h3>
+
+                <p>
+                    Review extracted information before
+                    approving an invoice.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        SmartDocs - AI Powered Invoice Review
+
+    </footer>
+
+</body>
+
+</html>
